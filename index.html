@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="Play Flappy Plane — navigate a realistic Boeing 767 through high-rise city towers with looping music, explosive crashes, and responsive controls for mobile and PC." />
+  <meta name="description" content="Play Flappy Plane — navigate a realistic Boeing 767 through high-rise city towers with looping music, crash sound effects, and responsive controls for mobile and PC." />
   <meta name="theme-color" content="#111419" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111419'/%3E%3Cpath d='M8 34l18-3 10-14 6 1-5 13 15 1c4 0 6 1 6 3s-2 3-6 3l-15 1 5 12-6 1-10-13-18-2z' fill='%23dbe4ee'/%3E%3C/svg%3E" />
   <title>Flappy Plane</title>
@@ -58,9 +58,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       padding: 0 2px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       color: #cbd5e1;
@@ -85,7 +85,7 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -94,7 +94,7 @@
       color: #d1d5db;
       border: 1px solid #30363d;
       border-radius: 5px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       min-height: 32px;
       font-size: 0.72rem;
       font-weight: 600;
@@ -115,19 +115,13 @@
       background: #161b22;
     }
 
-    .ctrl-btn.loaded {
-      border-color: #64748b;
-      color: #f8fafc;
-      background: #232b36;
-    }
-
     @media (max-width: 420px) {
       .topbar {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
       }
       .ctrl-btn {
-        padding: 5px 7px;
-        font-size: 0.66rem;
+        padding: 5px 9px;
+        font-size: 0.68rem;
         min-height: 30px;
       }
     }
@@ -158,11 +152,6 @@
       background: #3e69b2;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
       flex-shrink: 0;
-    }
-
-    .canvas-shell.drag-over {
-      outline: 2px dashed #e2e8f0;
-      outline-offset: -4px;
     }
 
     canvas#gameCanvas {
@@ -236,53 +225,12 @@
     }
 
     .spec-text {
-      margin: 0 0 14px;
+      margin: 0 0 20px;
       font-size: clamp(0.68rem, 2.4vw, 0.78rem);
       font-weight: 500;
       letter-spacing: 0.04em;
       color: rgba(255, 255, 255, 0.9);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.68);
-    }
-
-    .bgm-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0 0 16px;
-      max-width: 92%;
-    }
-
-    .bgm-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(17, 20, 25, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.69rem;
-      color: #e2e8f0;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .mini-link-btn {
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(17, 20, 25, 0.72);
-      color: #ffffff;
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .mini-link-btn:hover {
-      background: rgba(36, 42, 52, 0.9);
     }
 
     .modal-box {
@@ -350,7 +298,7 @@
     .action-btn.ghost {
       margin-top: 0;
       width: auto;
-      padding: 10px 28px;
+      padding: 11px 32px;
       background: rgba(17, 20, 25, 0.58);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.72);
@@ -361,33 +309,7 @@
       background: rgba(17, 20, 25, 0.78);
     }
 
-    /* Subtle website footer note (auto-hides on short landscape screens) */
-    .site-footer {
-      width: 100%;
-      max-width: 760px;
-      text-align: center;
-      font-size: 0.68rem;
-      color: #6b7280;
-      letter-spacing: 0.02em;
-      flex-shrink: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .site-footer code {
-      color: #9ca3af;
-      background: #1c2128;
-      padding: 1px 4px;
-      border-radius: 3px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.66rem;
-    }
-
     @media (max-height: 500px) {
-      .site-footer {
-        display: none;
-      }
       .frame {
         gap: 4px;
         padding:
@@ -401,14 +323,12 @@
 </head>
 <body>
   <div class="frame">
-    <!-- Minimal Top Bar aligned cleanly with canvas width -->
+    <!-- Clean Top Bar aligned dynamically with canvas width -->
     <div id="topbar" class="topbar">
       <div class="topbar-left">
         <div class="best-label">BEST: <span id="bestVal">0</span></div>
       </div>
       <div class="topbar-right">
-        <button id="bgmBtn" class="ctrl-btn" type="button" title="Choose your own MP3 / audio file">MUSIC</button>
-        <input id="bgmInput" type="file" accept="audio/*" hidden />
         <button id="muteBtn" class="ctrl-btn" type="button" title="Toggle music & sound effects">SOUND: ON</button>
         <button id="pauseBtn" class="ctrl-btn" type="button" title="Pause / Resume (P or Esc)">PAUSE</button>
       </div>
@@ -425,10 +345,6 @@
           <h1 class="title-text">FLAPPY PLANE</h1>
           <p class="sub-text">TAP / SPACE / CLICK TO FLY</p>
           <p class="spec-text">160px Gap &middot; Reachable Towers &middot; Full View</p>
-          <div class="bgm-row">
-            <span id="bgmStatus" class="bgm-pill">Music: Built-in Loop</span>
-            <button id="resetMusicBtn" class="mini-link-btn" type="button" hidden>USE SYNTH</button>
-          </div>
           <button id="startBtn" class="action-btn ghost" type="button">START</button>
         </div>
 
@@ -457,15 +373,15 @@
         </div>
       </div>
     </div>
-
-    <div class="site-footer">
-      Website tip: place your MP3 next to this file as <code>music.mp3</code> to auto-play it, or tap <strong>MUSIC</strong> anytime.
-    </div>
   </div>
 
   <script>
     (function () {
       'use strict';
+
+      // Hosted audio filenames (placed in the exact same folder as index.html)
+      const MUSIC_AUDIO_URL = './music.mp3';
+      const DEATH_AUDIO_URL = './death.mp3';
 
       // ================================================================
       // 1. Safe LocalStorage Persistence
@@ -494,30 +410,212 @@
       let isMuted = Boolean(readStorage(STORAGE_KEY_MUTE, false));
 
       // ================================================================
-      // 2. Procedural Web Audio API (SFX + Built-in Looping Music Engine)
+      // 2. Procedural Web Audio API (SFX + One-Shot death.mp3 Decoder)
+      //    Uses pre-unlocked HTMLAudioElement as primary for death.mp3
+      //    with a decoded Web Audio buffer as automatic fallback.
       // ================================================================
+      let deathHtmlAudio = null;
+      let deathHtmlFailed = false;
+      let deathHtmlUnlocked = false;
+      let deathHtmlReady = false;
+      let deathPlayActive = false;
+
       const audio = {
         ctx: null,
         noiseBuf: null,
+        deathRawBuffer: null,
+        deathBuffer: null,
+        deathGain: null,
+        deathSource: null,
+        decodingDeath: false,
 
         unlock: function () {
+          // Route Web Audio through the media playback channel on iOS 17+ (works with Silent Mode on)
+          try {
+            if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+              navigator.audioSession.type = 'playback';
+            }
+          } catch (err) {}
+
           try {
             if (!this.ctx) {
               const Ctx = window.AudioContext || window.webkitAudioContext;
-              if (!Ctx) return;
-              this.ctx = new Ctx();
-              const sr = this.ctx.sampleRate;
-              const buf = this.ctx.createBuffer(1, Math.floor(sr * 0.5), sr);
-              const data = buf.getChannelData(0);
-              for (let i = 0; i < data.length; i++) {
-                data[i] = Math.random() * 2 - 1;
+              if (Ctx) {
+                this.ctx = new Ctx();
+                const sr = this.ctx.sampleRate;
+                const buf = this.ctx.createBuffer(1, Math.floor(sr * 0.5), sr);
+                const data = buf.getChannelData(0);
+                for (let i = 0; i < data.length; i++) {
+                  data[i] = Math.random() * 2 - 1;
+                }
+                this.noiseBuf = buf;
+
+                this.deathGain = this.ctx.createGain();
+                this.deathGain.gain.setValueAtTime(isMuted ? 0 : 0.95, this.ctx.currentTime);
+                this.deathGain.connect(this.ctx.destination);
               }
-              this.noiseBuf = buf;
             }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(function () {});
+            }
+            if (this.ctx && this.deathRawBuffer && !this.deathBuffer && !this.decodingDeath) {
+              this.decodeDeathBuffer();
+            }
+          } catch (err) {}
+
+          // Unlock HTMLAudioElement for death.mp3 on first user gesture (matches music.mp3 & bypasses iOS Silent Switch)
+          if (deathHtmlAudio && !deathHtmlFailed && !deathHtmlUnlocked) {
+            deathHtmlUnlocked = true;
+            try {
+              const prevVol = deathHtmlAudio.volume;
+              deathHtmlAudio.muted = true;
+              deathHtmlAudio.volume = 0;
+              const p = deathHtmlAudio.play();
+              if (p && typeof p.then === 'function') {
+                p.then(function () {
+                  if (!deathPlayActive && state !== STATE.CRASHING && state !== STATE.OVER) {
+                    deathHtmlAudio.pause();
+                    deathHtmlAudio.currentTime = 0;
+                  }
+                  deathHtmlAudio.volume = prevVol;
+                  deathHtmlAudio.muted = isMuted;
+                }).catch(function () {
+                  deathHtmlAudio.volume = prevVol;
+                  deathHtmlAudio.muted = isMuted;
+                  deathHtmlUnlocked = false;
+                });
+              } else {
+                if (!deathPlayActive && state !== STATE.CRASHING && state !== STATE.OVER) {
+                  deathHtmlAudio.pause();
+                  deathHtmlAudio.currentTime = 0;
+                }
+                deathHtmlAudio.volume = prevVol;
+                deathHtmlAudio.muted = isMuted;
+              }
+            } catch (err) {
+              deathHtmlAudio.muted = isMuted;
+              deathHtmlUnlocked = false;
+            }
+          }
+        },
+
+        decodeDeathBuffer: function () {
+          if (!this.ctx || !this.deathRawBuffer || this.deathBuffer || this.decodingDeath) return;
+          this.decodingDeath = true;
+          const self = this;
+          try {
+            const copy = this.deathRawBuffer.slice(0);
+            this.ctx.decodeAudioData(
+              copy,
+              function (decoded) {
+                self.deathBuffer = decoded;
+                self.decodingDeath = false;
+              },
+              function () {
+                self.decodingDeath = false;
+                self.deathRawBuffer = null;
+                initDeathHtmlAudio();
+              }
+            );
+          } catch (err) {
+            this.decodingDeath = false;
+            this.deathRawBuffer = null;
+            initDeathHtmlAudio();
+          }
+        },
+
+        hasCustomDeathClip: function () {
+          const htmlAvailable = Boolean(
+            deathHtmlAudio &&
+            !deathHtmlFailed &&
+            (deathHtmlReady || deathHtmlAudio.readyState >= 1)
+          );
+          return Boolean(htmlAvailable || this.deathBuffer);
+        },
+
+        setDeathMuted: function (muted) {
+          if (this.deathGain && this.ctx) {
+            try {
+              const now = this.ctx.currentTime;
+              this.deathGain.gain.cancelScheduledValues(now);
+              this.deathGain.gain.setTargetAtTime(muted ? 0 : 0.95, now, 0.01);
+            } catch (err) {}
+          }
+          if (deathHtmlAudio) {
+            try { deathHtmlAudio.muted = muted; } catch (err) {}
+          }
+        },
+
+        playDeathBuffer: function () {
+          if (isMuted || !this.deathBuffer || !this.ctx || !this.deathGain) return false;
+          try {
             if (this.ctx.state === 'suspended') {
               this.ctx.resume().catch(function () {});
             }
-          } catch (err) {}
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.deathBuffer;
+            src.loop = false; // Always plays strictly ONCE on death
+            src.connect(this.deathGain);
+            this.deathGain.gain.setValueAtTime(0.95, this.ctx.currentTime);
+            const self = this;
+            src.onended = function () {
+              if (self.deathSource === src) {
+                self.deathSource = null;
+              }
+            };
+            this.deathSource = src;
+            src.start(0);
+            return true;
+          } catch (err) {
+            this.deathSource = null;
+            return false;
+          }
+        },
+
+        playDeathClip: function () {
+          if (isMuted) return;
+          this.stopDeathClip();
+          deathPlayActive = true;
+          const self = this;
+
+          // Primary: pre-unlocked HTMLAudioElement (same playback path as music.mp3)
+          if (deathHtmlAudio && !deathHtmlFailed) {
+            try {
+              deathHtmlAudio.muted = false;
+              deathHtmlAudio.volume = 1.0;
+              deathHtmlAudio.loop = false;
+              try { deathHtmlAudio.currentTime = 0; } catch (err) {}
+              const p = deathHtmlAudio.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {
+                  if (deathPlayActive && !isMuted) {
+                    self.playDeathBuffer();
+                  }
+                });
+              }
+              return;
+            } catch (err) {}
+          }
+
+          // Fallback: pre-decoded Web Audio buffer
+          this.playDeathBuffer();
+        },
+
+        stopDeathClip: function () {
+          deathPlayActive = false;
+          if (this.deathSource) {
+            const src = this.deathSource;
+            this.deathSource = null;
+            try { src.onended = null; } catch (err) {}
+            try { src.stop(0); } catch (err) {}
+            try { src.disconnect(); } catch (err) {}
+          }
+          if (deathHtmlAudio) {
+            try {
+              deathHtmlAudio.pause();
+              deathHtmlAudio.currentTime = 0;
+            } catch (err) {}
+          }
         },
 
         playThrust: function () {
@@ -554,7 +652,7 @@
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(587.33, t); // D5 metallic chime
+            osc.frequency.setValueAtTime(587.33, t);
             osc.frequency.exponentialRampToValueAtTime(880, t + 0.045);
             gain.gain.setValueAtTime(0.045, t);
             gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
@@ -565,23 +663,25 @@
           } catch (err) {}
         },
 
-        playThud: function () {
+        playThud: function (softForCustomClip) {
           if (isMuted || !this.ctx) return;
           try {
             const t = this.ctx.currentTime;
+            const volScale = softForCustomClip ? 0.55 : 1.0;
+            const roarDur = softForCustomClip ? 0.45 : 1.12;
 
             // 1. Sub-bass pitch-drop impact (110Hz -> 28Hz)
             const subOsc = this.ctx.createOscillator();
             const subGain = this.ctx.createGain();
             subOsc.type = 'sine';
             subOsc.frequency.setValueAtTime(110, t);
-            subOsc.frequency.exponentialRampToValueAtTime(28, t + 0.55);
-            subGain.gain.setValueAtTime(0.46, t);
-            subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+            subOsc.frequency.exponentialRampToValueAtTime(28, t + 0.52);
+            subGain.gain.setValueAtTime(0.46 * volScale, t);
+            subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
             subOsc.connect(subGain);
             subGain.connect(this.ctx.destination);
             subOsc.start(t);
-            subOsc.stop(t + 0.62);
+            subOsc.stop(t + 0.58);
 
             // 2. Mid-frequency crunch transient
             const crunchOsc = this.ctx.createOscillator();
@@ -589,14 +689,14 @@
             crunchOsc.type = 'sawtooth';
             crunchOsc.frequency.setValueAtTime(190, t);
             crunchOsc.frequency.exponentialRampToValueAtTime(52, t + 0.14);
-            crunchGain.gain.setValueAtTime(0.22, t);
+            crunchGain.gain.setValueAtTime(0.22 * volScale, t);
             crunchGain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
             crunchOsc.connect(crunchGain);
             crunchGain.connect(this.ctx.destination);
             crunchOsc.start(t);
             crunchOsc.stop(t + 0.16);
 
-            // 3. Layered filtered roar decaying over ~1.1s
+            // 3. Filtered explosion roar
             if (this.noiseBuf) {
               const src = this.ctx.createBufferSource();
               src.buffer = this.noiseBuf;
@@ -605,26 +705,50 @@
               const lp = this.ctx.createBiquadFilter();
               lp.type = 'lowpass';
               lp.frequency.setValueAtTime(1850, t);
-              lp.frequency.exponentialRampToValueAtTime(140, t + 1.05);
+              lp.frequency.exponentialRampToValueAtTime(140, t + roarDur);
 
               const ng = this.ctx.createGain();
               ng.gain.setValueAtTime(0.001, t);
-              ng.gain.linearRampToValueAtTime(0.32, t + 0.015);
-              ng.gain.exponentialRampToValueAtTime(0.001, t + 1.12);
+              ng.gain.linearRampToValueAtTime(0.32 * volScale, t + 0.015);
+              ng.gain.exponentialRampToValueAtTime(0.001, t + roarDur + 0.05);
 
               src.connect(lp);
               lp.connect(ng);
               ng.connect(this.ctx.destination);
               src.start(t);
-              src.stop(t + 1.15);
+              src.stop(t + roarDur + 0.08);
             }
           } catch (err) {}
         },
       };
 
-      // Energetic 132 BPM Web Audio synth loop (D Hijaz / driving arcade groove).
-      // Plays immediately out of the box when no MP3 is loaded, pauses cleanly,
-      // and cuts off instantly the second the player crashes.
+      function initDeathHtmlAudio() {
+        if (deathHtmlAudio) return;
+        try {
+          deathHtmlAudio = new Audio(DEATH_AUDIO_URL);
+          deathHtmlAudio.loop = false;
+          deathHtmlAudio.preload = 'auto';
+          deathHtmlAudio.volume = 1.0;
+          deathHtmlAudio.muted = isMuted;
+          deathHtmlAudio.addEventListener('loadeddata', function () {
+            deathHtmlReady = true;
+          });
+          deathHtmlAudio.addEventListener('canplay', function () {
+            deathHtmlReady = true;
+          });
+          deathHtmlAudio.addEventListener('ended', function () {
+            deathPlayActive = false;
+          });
+          deathHtmlAudio.addEventListener('error', function () {
+            deathHtmlFailed = true;
+          });
+          deathHtmlAudio.load();
+        } catch (err) {
+          deathHtmlFailed = true;
+        }
+      }
+
+      // Built-in 132 BPM Web Audio synth loop (automatic fallback if music.mp3 isn't uploaded yet)
       const synthMusic = {
         timerId: null,
         busGain: null,
@@ -634,7 +758,6 @@
         bpm: 132,
         masterVol: 0.28,
 
-        // 4-bar (64-step) driving bassline (MIDI notes, -1 = rest)
         bass: [
           38, -1, 38, -1, 38, -1, 45, -1, 38, -1, 38, -1, 39, -1, 38, -1,
           38, -1, 38, -1, 38, -1, 45, -1, 41, -1, 39, -1, 38, -1, 36, -1,
@@ -642,7 +765,6 @@
           36, -1, 36, -1, 38, -1, 38, -1, 42, -1, 43, -1, 45, -1, 38, -1,
         ],
 
-        // 4-bar (64-step) energetic melodic hook (MIDI notes, -1 = rest)
         lead: [
           62, -1, 63, 66, 67, -1, 66, -1, 63, -1, 62, -1, 62, 63, 66, -1,
           69, -1, 67, 66, 67, -1, 66, 63, 62, -1, -1, 62, 63, -1, 62, -1,
@@ -758,15 +880,12 @@
 
         scheduleStep: function (step, t, stepDur, dest) {
           const barStep = step % 16;
-          // Kick drum (four-on-the-floor + syncopation on bars 2 & 4)
           if (barStep % 4 === 0 || (barStep === 14 && (step === 30 || step === 62))) {
             this.scheduleKick(t, dest);
           }
-          // Snare / clap on beats 2 and 4
           if (barStep === 4 || barStep === 12) {
             this.scheduleSnare(t, dest);
           }
-          // Crisp 16th/offbeat hi-hat pulse
           if (barStep % 2 === 0) {
             this.scheduleHat(t, barStep % 4 === 2, dest);
           } else if (barStep === 7 || barStep === 15) {
@@ -839,7 +958,9 @@
       };
 
       // ================================================================
-      // 3. DOM Elements & Unified Music Controller (Custom MP3 / Auto music.mp3 / Synth)
+      // 3. DOM Elements & Automatic Hosted Audio Loader
+      //    Automatically picks up ./music.mp3 (loop) and ./death.mp3 (once)
+      //    from the same website folder — zero visitor setup required.
       // ================================================================
       const topbar = document.getElementById('topbar');
       const stage = document.getElementById('stage');
@@ -848,10 +969,6 @@
       const ctx = canvas.getContext('2d');
 
       const bestValEl = document.getElementById('bestVal');
-      const bgmBtn = document.getElementById('bgmBtn');
-      const bgmInput = document.getElementById('bgmInput');
-      const bgmStatus = document.getElementById('bgmStatus');
-      const resetMusicBtn = document.getElementById('resetMusicBtn');
       const muteBtn = document.getElementById('muteBtn');
       const pauseBtn = document.getElementById('pauseBtn');
       const startOverlay = document.getElementById('startOverlay');
@@ -864,11 +981,7 @@
       const finalBestEl = document.getElementById('finalBest');
 
       let bgmAudio = null;
-      let bgmObjectUrl = null;
-      let bgmCustomSrc = null; // Either blob URL (user picked) or './music.mp3' (hosted website)
-      let bgmName = '';
-      let bgmNotice = '';
-      const AUDIO_EXT_RE = /\.(mp3|m4a|wav|ogg|aac|webm|flac)$/i;
+      let bgmReady = false;
 
       try {
         bgmAudio = new Audio();
@@ -876,6 +989,9 @@
         bgmAudio.preload = 'auto';
         bgmAudio.volume = 0.72;
         bgmAudio.muted = isMuted;
+        bgmAudio.addEventListener('error', function () {
+          bgmReady = false;
+        });
       } catch (err) {
         bgmAudio = null;
       }
@@ -885,10 +1001,11 @@
           try { bgmAudio.muted = isMuted; } catch (err) {}
         }
         synthMusic.setMuted(isMuted);
+        audio.setDeathMuted(isMuted);
       }
 
       function startMusic(fromBeginning) {
-        if (bgmAudio && bgmCustomSrc) {
+        if (bgmAudio && bgmReady) {
           synthMusic.stop();
           try {
             bgmAudio.muted = isMuted;
@@ -896,7 +1013,6 @@
             const p = bgmAudio.play();
             if (p && typeof p.catch === 'function') {
               p.catch(function () {
-                // Fallback to built-in synth if custom file failed to decode/play
                 if (state === STATE.PLAYING && !synthMusic.playing) {
                   synthMusic.start(fromBeginning);
                 }
@@ -927,107 +1043,61 @@
         synthMusic.stop();
       }
 
-      function clearCustomMusic() {
-        stopMusic();
-        if (bgmObjectUrl && window.URL && typeof window.URL.revokeObjectURL === 'function') {
-          window.URL.revokeObjectURL(bgmObjectUrl);
-        }
-        bgmObjectUrl = null;
-        bgmCustomSrc = null;
-        bgmName = '';
-        bgmNotice = '';
-        if (bgmAudio) {
-          try { bgmAudio.removeAttribute('src'); bgmAudio.load(); } catch (err) {}
-        }
-        updateBgmUI();
-      }
+      function loadHostedAudioAssets() {
+        const proto = window.location.protocol;
 
-      function updateBgmUI() {
-        if (bgmCustomSrc) {
-          bgmBtn.textContent = 'MUSIC: MP3';
-          bgmBtn.classList.add('loaded');
-          bgmBtn.title = 'Playing: ' + bgmName + ' (click to change track)';
-          resetMusicBtn.hidden = false;
-        } else {
-          bgmBtn.textContent = 'MUSIC';
-          bgmBtn.classList.remove('loaded');
-          bgmBtn.title = 'Built-in loop active (click to load your own MP3)';
-          resetMusicBtn.hidden = true;
-        }
+        // Preload death.mp3 via HTMLAudioElement on all environments (matches music.mp3 behavior)
+        initDeathHtmlAudio();
 
-        if (bgmNotice) {
-          bgmStatus.textContent = bgmNotice;
-        } else if (bgmCustomSrc) {
-          bgmStatus.textContent = 'Music: ' + bgmName;
-        } else {
-          bgmStatus.textContent = 'Music: Built-in Loop';
-        }
-      }
-
-      function loadBgmFile(file) {
-        if (!file || !bgmAudio) return;
-        const looksLikeAudio = (file.type && file.type.indexOf('audio/') === 0) || AUDIO_EXT_RE.test(file.name || '');
-        if (!looksLikeAudio) {
-          bgmNotice = 'Unsupported file \u00b7 pick an MP3/M4A/WAV';
-          updateBgmUI();
+        // If opened directly from a local folder (file://), attach music directly
+        if (proto === 'file:') {
+          if (bgmAudio) {
+            bgmReady = true;
+            bgmAudio.src = MUSIC_AUDIO_URL;
+            bgmAudio.load();
+          }
           return;
         }
-        try {
-          stopMusic();
-          if (bgmObjectUrl && window.URL && typeof window.URL.revokeObjectURL === 'function') {
-            window.URL.revokeObjectURL(bgmObjectUrl);
-          }
-          if (!window.URL || typeof window.URL.createObjectURL !== 'function') {
-            bgmNotice = 'File loading unsupported here';
-            updateBgmUI();
-            return;
-          }
-          bgmObjectUrl = window.URL.createObjectURL(file);
-          bgmCustomSrc = bgmObjectUrl;
-          bgmName = file.name || 'Custom Track';
-          bgmNotice = '';
-          bgmAudio.src = bgmCustomSrc;
-          bgmAudio.load();
-          updateBgmUI();
 
-          if (state === STATE.PLAYING) startMusic(true);
-        } catch (err) {
-          bgmNotice = 'Could not load audio file';
-          updateBgmUI();
-        }
-      }
+        // On hosted websites (GitHub Pages / http / https)
+        if (proto !== 'http:' && proto !== 'https:') return;
+        if (typeof window.fetch !== 'function') return;
 
-      // Automatically detects & plays ./music.mp3 when hosted on a real web server
-      function probeHostedMusic() {
-        try {
-          const proto = window.location.protocol;
-          if (proto !== 'http:' && proto !== 'https:') return;
-          if (typeof window.fetch !== 'function' || !bgmAudio) return;
-          window.fetch('./music.mp3', { method: 'HEAD' }).then(function (res) {
-            if (!res || !res.ok || bgmCustomSrc) return;
+        // 1. Looping background music: ./music.mp3
+        if (bgmAudio) {
+          window.fetch(MUSIC_AUDIO_URL, { method: 'HEAD' }).then(function (res) {
+            if (!res || !res.ok) return;
             const ct = (res.headers && res.headers.get('content-type')) || '';
-            // Guard against static hosts returning index.html on 404
             if (ct.toLowerCase().indexOf('text/html') !== -1) return;
-            bgmCustomSrc = './music.mp3';
-            bgmName = 'music.mp3';
-            bgmNotice = '';
-            bgmAudio.src = './music.mp3';
+            bgmReady = true;
+            bgmAudio.src = MUSIC_AUDIO_URL;
             bgmAudio.load();
-            updateBgmUI();
           }).catch(function () {});
-        } catch (err) {}
+        }
+
+        // 2. Fallback Web Audio copy of ./death.mp3 in case HTMLAudioElement playback is blocked
+        window.fetch(DEATH_AUDIO_URL).then(function (res) {
+          if (!res || !res.ok) return null;
+          const ct = (res.headers && res.headers.get('content-type')) || '';
+          if (ct.toLowerCase().indexOf('text/html') !== -1) return null;
+          return res.arrayBuffer();
+        }).then(function (buf) {
+          if (!buf || !buf.byteLength) return;
+          audio.deathRawBuffer = buf;
+          if (audio.ctx) {
+            audio.decodeDeathBuffer();
+          }
+        }).catch(function () {});
       }
 
       // ================================================================
       // 4. Adaptive Logical Coordinate System (Zero Zoom, Zero Blind Spots)
-      //    Fixed vertical height 680px. Width stays 480px on portrait mobile
-      //    and smoothly widens up to 760px on PC / landscape mobile.
       // ================================================================
       const LOGICAL_H = 680;
       const MIN_VIEW_W = 480;
       const MAX_VIEW_W = 760;
       const GROUND_H = 42;
-      const HORIZON_Y = LOGICAL_H - GROUND_H; // 638px playable sky height
+      const HORIZON_Y = LOGICAL_H - GROUND_H;
 
       let viewW = MIN_VIEW_W;
 
@@ -1047,7 +1117,7 @@
 
       function fitCanvas() {
         const availW = Math.max(240, stage.clientWidth || window.innerWidth - 16);
-        const availH = Math.max(240, stage.clientHeight || window.innerHeight - 80);
+        const availH = Math.max(240, stage.clientHeight || window.innerHeight - 60);
         const idealW = Math.round(LOGICAL_H * (availW / availH));
 
         viewW = Math.max(MIN_VIEW_W, Math.min(MAX_VIEW_W, idealW));
@@ -1094,7 +1164,6 @@
         const h = TOWER_TILE_H;
         const sd = TOWER_SIDE_DEPTH;
 
-        // 1. Left beveled shadow edge
         const sideGrad = tCtx.createLinearGradient(0, 0, sd, 0);
         sideGrad.addColorStop(0, '#6a717a');
         sideGrad.addColorStop(0.6, '#565d66');
@@ -1107,7 +1176,6 @@
           tCtx.fillRect(sx, 0, 1, h);
         }
 
-        // 2. Main brushed silver-grey facade
         const frontGrad = tCtx.createLinearGradient(sd, 0, sd + w, 0);
         frontGrad.addColorStop(0, '#d6dade');
         frontGrad.addColorStop(0.2, '#c5c9ce');
@@ -1117,7 +1185,6 @@
         tCtx.fillStyle = frontGrad;
         tCtx.fillRect(sd, 0, w, h);
 
-        // 3. Vertical steel mullions & dark window slits
         const pitch = 3;
         for (let x = sd + 2; x < sd + w - 2; x += pitch) {
           tCtx.fillStyle = (x % 6 === 0) ? '#4f555c' : '#5e646c';
@@ -1126,7 +1193,6 @@
           tCtx.fillRect(x + 1.35, 0, 1.1, h);
         }
 
-        // 4. Two horizontal mechanical floor bands
         const mechBands = [180, 420];
         for (let i = 0; i < mechBands.length; i++) {
           const by = mechBands[i];
@@ -1140,7 +1206,6 @@
           tCtx.fillRect(sd, by, w, 1);
         }
 
-        // 5. Fine metallic surface grain
         const imgData = tCtx.getImageData(0, 0, sd + w, h);
         const data = imgData.data;
         let seed = 1337;
@@ -1153,7 +1218,6 @@
         }
         tCtx.putImageData(imgData, 0, 0);
 
-        // 6. Beveled edge highlights
         tCtx.fillStyle = 'rgba(255, 255, 255, 0.78)';
         tCtx.fillRect(sd, 0, 1.5, h);
         tCtx.fillStyle = 'rgba(60, 66, 74, 0.55)';
@@ -1193,14 +1257,12 @@
           { x: 586, w: 54, h: 72, c: '#87919c' },
         ];
 
-        // Atmospheric haze silhouette
         sCtx.fillStyle = 'rgba(110, 146, 194, 0.42)';
         for (let i = 0; i < blocks.length; i++) {
           const b = blocks[i];
           sCtx.fillRect(b.x + 6, base - b.h - 12, b.w - 4, b.h + 12);
         }
 
-        // Main low-contrast facades
         for (let i = 0; i < blocks.length; i++) {
           const b = blocks[i];
           sCtx.fillStyle = b.c;
@@ -1229,7 +1291,6 @@
           }
         }
 
-        // Distant Statue of Liberty silhouette
         sCtx.save();
         sCtx.translate(522, base);
         sCtx.fillStyle = '#8b857b';
@@ -1275,18 +1336,19 @@
       };
 
       const PHYS = {
-        gravity: 1680,          // Heavy, snappy drop (px/s²)
-        climbImpulse: -515,     // Strong vertical leap per tap (px/s)
-        maxFall: 760,           // Max downward fall speed (px/s)
-        baseSpeed: 230,         // Starting scroll speed (px/s)
-        speedStep: 2.5,         // +2.5 px/s per tower cleared
-        maxSpeed: 280,          // Capped max speed (px/s)
-        spawnCenterDist: 290,   // Generous horizontal spacing
-        gap: 160,               // Reachable vertical gap (px)
-        minGapCenter: 150,      // Keeps high gap clear of top edge & score
-        maxGapCenter: 485,      // Keeps low gap clear of ground ledge
-        maxUpDelta: 155,        // Max upward shift from previous gap
-        maxDownDelta: 165,      // Max downward shift from previous gap
+        gravity: 1680,
+        climbImpulse: -515,
+        maxFall: 760,
+        baseSpeed: 230,
+        speedStep: 2.5,
+        maxSpeed: 280,
+        spawnCenterDist: 290,
+        gap: 160,
+        minGapCenter: 135,
+        maxGapCenter: 505,
+        maxUpDelta: 195,
+        maxDownDelta: 210,
+        minDelta: 48,
       };
 
       let currentSpeed = PHYS.baseSpeed;
@@ -1341,7 +1403,11 @@
           minC = PHYS.minGapCenter;
           maxC = PHYS.maxGapCenter;
         }
-        const gapCenter = minC + Math.random() * (maxC - minC);
+        let gapCenter = minC + Math.random() * (maxC - minC);
+        // Nudge away from nearly identical consecutive heights
+        for (let tries = 0; tries < 6 && Math.abs(gapCenter - lastGapCenter) < PHYS.minDelta; tries++) {
+          gapCenter = minC + Math.random() * (maxC - minC);
+        }
         lastGapCenter = gapCenter;
 
         towers.push({
@@ -1435,11 +1501,11 @@
         bestValEl.textContent = String(bestScore);
         muteBtn.textContent = isMuted ? 'SOUND: OFF' : 'SOUND: ON';
         syncMusicMute();
-        updateBgmUI();
       }
 
       function startGame() {
         audio.unlock();
+        audio.stopDeathClip(); // Stop any previous death sound on immediate restart
         resetWorld();
         state = STATE.PLAYING;
         syncOverlays();
@@ -1462,7 +1528,7 @@
       function triggerCrash(impactX, impactY) {
         if (state === STATE.CRASHING || state === STATE.OVER) return;
         state = STATE.CRASHING;
-        stopMusic(); // Stop music instantaneously on impact
+        stopMusic(); // Stop looping music instantaneously on impact
         planeVisible = false;
         crashTimer = 1.05;
         overLock = 0.55;
@@ -1471,7 +1537,9 @@
         shakeAmp = 14;
         hitStopTime = 0.035;
 
-        audio.playThud();
+        const hasCustomDeath = audio.hasCustomDeathClip();
+        audio.playThud(hasCustomDeath);
+        audio.playDeathClip(); // Play death.mp3 once from start
         spawnExplosion(impactX, impactY);
 
         if (score > bestScore) {
@@ -1524,57 +1592,18 @@
         syncOverlays();
       });
 
-      bgmBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        audio.unlock();
-        bgmBtn.blur();
-        if (state === STATE.PLAYING) togglePause();
-        bgmInput.value = '';
-        bgmInput.click();
-      });
-
-      resetMusicBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        clearCustomMusic();
-      });
-
-      bgmInput.addEventListener('change', function () {
-        if (bgmInput.files && bgmInput.files[0]) {
-          loadBgmFile(bgmInput.files[0]);
-        }
-      });
-
-      // Tapping anywhere on start overlay (except music buttons) starts immediately
       startOverlay.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button') || e.target.closest('.bgm-row')) return;
+        if (e.target.closest('button')) return;
         e.preventDefault();
         startGame();
       });
 
-      // Tapping stage margins or canvas while playing always registers a flap (zero blind spots)
       stage.addEventListener('pointerdown', function (e) {
         if (e.target.closest('.overlay') || e.target.closest('button')) return;
         e.preventDefault();
         if (state === STATE.READY) startGame();
         else if (state === STATE.PLAYING) thrust();
         else if ((state === STATE.CRASHING || state === STATE.OVER) && overLock <= 0) startGame();
-      });
-
-      canvasShell.addEventListener('dragover', function (e) {
-        e.preventDefault();
-        canvasShell.classList.add('drag-over');
-      });
-
-      canvasShell.addEventListener('dragleave', function (e) {
-        if (e.target === canvasShell) canvasShell.classList.remove('drag-over');
-      });
-
-      canvasShell.addEventListener('drop', function (e) {
-        e.preventDefault();
-        canvasShell.classList.remove('drag-over');
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          loadBgmFile(e.dataTransfer.files[0]);
-        }
       });
 
       window.addEventListener('keydown', function (e) {
@@ -1590,19 +1619,20 @@
         }
       });
 
-      // Auto-pause when tab is hidden or phone screen turns off
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden && state === STATE.PLAYING) {
-          togglePause();
+        if (document.hidden) {
+          if (state === STATE.PLAYING) {
+            togglePause();
+          } else {
+            audio.stopDeathClip();
+          }
         }
       });
 
       window.addEventListener('beforeunload', function () {
         try {
           stopMusic();
-          if (bgmObjectUrl && window.URL && typeof window.URL.revokeObjectURL === 'function') {
-            window.URL.revokeObjectURL(bgmObjectUrl);
-          }
+          audio.stopDeathClip();
         } catch (err) {}
       });
 
@@ -1617,13 +1647,11 @@
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, viewW, HORIZON_Y);
 
-        // Seamlessly tile muted Lower Manhattan skyline across full viewW
         const xOff = scrollSkyline % SKYLINE_W;
         for (let x = -xOff; x < viewW + SKYLINE_W; x += SKYLINE_W) {
           ctx.drawImage(skylineCanvas, Math.round(x), HORIZON_Y - SKYLINE_H);
         }
 
-        // Waterfront ledge (42px height)
         const gGrad = ctx.createLinearGradient(0, HORIZON_Y, 0, LOGICAL_H);
         gGrad.addColorStop(0, '#6e685f');
         gGrad.addColorStop(0.22, '#494137');
@@ -1668,7 +1696,6 @@
       }
 
       function drawBoeing767() {
-        // Subtle fading contrail behind engine
         for (let i = 0; i < contrails.length; i++) {
           const p = contrails[i];
           const a = Math.max(0, (p.life / p.maxLife) * 0.28);
@@ -1682,7 +1709,6 @@
         ctx.translate(plane.x, plane.y);
         ctx.rotate(plane.angle);
 
-        // 1. Far horizontal stabilizer
         ctx.fillStyle = '#7c8591';
         ctx.beginPath();
         ctx.moveTo(-31, -1.8);
@@ -1692,7 +1718,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // 2. Swept vertical tail stabilizer
         const tailGrad = ctx.createLinearGradient(-41, -21, -25, -2);
         tailGrad.addColorStop(0, '#eef1f5');
         tailGrad.addColorStop(0.5, '#c5ccd4');
@@ -1735,7 +1760,6 @@
         ctx.lineTo(-37.8, -2.4);
         ctx.stroke();
 
-        // 3. Bare-metal fuselage cylinder
         const buildFuselagePath = function () {
           ctx.beginPath();
           ctx.moveTo(-41, -1.6);
@@ -1787,7 +1811,6 @@
         ctx.lineWidth = 0.65;
         ctx.stroke();
 
-        // Cockpit panes
         ctx.fillStyle = '#1e293b';
         ctx.beginPath();
         ctx.moveTo(29.2, -3.5);
@@ -1799,14 +1822,12 @@
         ctx.fillStyle = 'rgba(186, 214, 245, 0.45)';
         ctx.fillRect(30.2, -3.1, 1.3, 1.1);
 
-        // Passenger windows
         ctx.fillStyle = '#26303d';
         for (let wx = -20; wx <= 24; wx += 3.0) {
           if (wx > -1 && wx < 2) continue;
           ctx.fillRect(wx, -3.1, 1.3, 1.35);
         }
 
-        // 4. Near horizontal tailplane
         ctx.fillStyle = '#cfd5dc';
         ctx.strokeStyle = 'rgba(35, 42, 52, 0.4)';
         ctx.lineWidth = 0.55;
@@ -1819,7 +1840,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // 5. Swept main wing
         const wingGrad = ctx.createLinearGradient(-14, 2.5, 8, 6.2);
         wingGrad.addColorStop(0, '#a8b0ba');
         wingGrad.addColorStop(0.55, '#dfe4ea');
@@ -1836,7 +1856,6 @@
         ctx.lineWidth = 0.6;
         ctx.stroke();
 
-        // 6. Underwing turbofan engine
         ctx.fillStyle = '#6c747e';
         ctx.fillRect(-1.5, 3.7, 5.5, 2.4);
 
@@ -1969,7 +1988,6 @@
         }
       }
 
-      // Compact, crisp score positioned cleanly above high-gap sightlines
       function drawScore() {
         if (state !== STATE.PLAYING && state !== STATE.PAUSED && state !== STATE.CRASHING && state !== STATE.OVER) return;
         ctx.save();
@@ -2126,7 +2144,6 @@
             if (t.x + t.w < -40) towers.splice(i, 1);
           }
 
-          // Fair, slightly inset fuselage hitbox (~56x18px)
           const hb = {
             left: plane.x - 28,
             right: plane.x + 28,
@@ -2198,9 +2215,8 @@
         fitCanvas();
         resetWorld();
         syncOverlays();
-        probeHostedMusic();
+        loadHostedAudioAssets();
         render();
-        // Second layout pass once mobile WebView settles safe-area metrics
         window.requestAnimationFrame(function () {
           fitCanvas();
           render();
